@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #14264a;
+  --color-navy-deep: #0d1a35;
+  --color-ivory: #fbf8ef;
+  --color-paper: #f1ead8;
+  --color-rule: #d3c8ab;
+  --color-gold: #d9ae4f;
+  --color-gold-ink: #7a5a12;
+  --color-ink: #25304a;
+  --color-error: #a32a1c;
+
+  --font-display: var(--font-crimson), Georgia, serif;
+  --font-sans: var(--font-source), system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  body { @apply bg-ivory font-sans text-lg leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-navy text-balance; }
+  h1 { @apply text-5xl leading-[1.05] tracking-tight sm:text-6xl; }
+  h2 { @apply text-3xl leading-tight sm:text-4xl; }
+  h3 { @apply text-2xl leading-snug; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .button { @apply inline-flex min-h-12 cursor-pointer items-center justify-center bg-navy px-6 font-semibold text-ivory hover:bg-navy-deep disabled:cursor-wait disabled:opacity-60; }
+  .button-gold { @apply inline-flex min-h-12 cursor-pointer items-center justify-center bg-gold px-6 font-semibold text-navy-deep hover:bg-[#e6c06a]; }
+  .text-link { @apply font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4 hover:decoration-navy; }
+  .field { @apply mt-1.5 block min-h-12 w-full border border-[#8a8470] bg-white px-3.5 py-2.5 text-ink aria-invalid:border-2 aria-invalid:border-error; }
+  .blank { @apply mx-1 cursor-pointer appearance-none border-0 border-b-[3px] border-gold bg-transparent px-1 pb-0.5 text-gold; field-sizing: content; }
+  .blank option { @apply bg-white font-sans text-lg text-ink; }
+}
